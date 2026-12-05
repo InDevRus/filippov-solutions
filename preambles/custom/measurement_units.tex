@@ -1,0 +1,100 @@
+% Настройка единиц измерения
+\usepackage{siunitx}
+
+\sisetup{
+    output-decimal-marker = {,},
+    exponent-product = \cdot,
+    inter-unit-product = \cdot,
+    separate-uncertainty = true,
+    display-per-mode = symbol,
+    inline-per-mode = symbol,
+}
+
+% Единицы измерения
+\DeclareSIUnit{\ampere}{А}
+\DeclareSIUnit{\candela}{кд}
+\DeclareSIUnit{\kelvin}{К}
+\DeclareSIUnit{\kilogram}{кг}
+\DeclareSIUnit{\meter}{м}
+\DeclareSIUnit{\mole}{моль}
+\DeclareSIUnit{\meter}{м}
+\DeclareSIUnit{\second}{s}
+
+\DeclareSIUnit{\becquerel}{Бк}
+% \DeclareSIUnit{\degreeCelsius}{}
+\DeclareSIUnit{\coulomb}{Кл}
+\DeclareSIUnit{\farad}{Ф}
+\DeclareSIUnit{\gray}{Гр}
+\DeclareSIUnit{\hertz}{Гц}
+\DeclareSIUnit{\henry}{Гн}
+\DeclareSIUnit{\joule}{Дж}
+\DeclareSIUnit{\lumen}{лм}
+\DeclareSIUnit{\katal}{кат}
+\DeclareSIUnit{\lux}{лк}
+\DeclareSIUnit{\newton}{Н}
+\DeclareSIUnit{\ohm}{Ом}
+\DeclareSIUnit{\pascal}{Па}
+\DeclareSIUnit{\radian}{рад}
+\DeclareSIUnit{\siemens}{См}
+\DeclareSIUnit{\sievert}{Зв}
+\DeclareSIUnit{\steradian}{ср}
+\DeclareSIUnit{\tesla}{Тл}
+\DeclareSIUnit{\volt}{В}
+\DeclareSIUnit{\watt}{Вт}
+\DeclareSIUnit{\weber}{Вб}
+
+\DeclareSIUnit{\bit}{бит}
+\DeclareSIUnit{\byte}{б}
+
+\DeclareSIUnit{\astronomicalunit}{а. е.}
+\DeclareSIUnit{\bel}{Б}
+\DeclareSIUnit{\atomicunit}{а. е. м.}
+\DeclareSIUnit{\dalton}{Да}
+\DeclareSIUnit{\day}{сут}
+\DeclareSIUnit{\decibel}{дБ}
+% \DeclareSIUnit{\degree}{}
+\DeclareSIUnit{\electronvolt}{эВ}
+\DeclareSIUnit{\hectare}{га}
+\DeclareSIUnit{\hour}{ч}
+\DeclareSIUnit{\litre}{л}
+\DeclareSIUnit{\liter}{л}
+% \DeclareSIUnit{\arcminute}{}
+\DeclareSIUnit{\minute}{мин}
+% \DeclareSIUnit{\arcsecond}{}
+\DeclareSIUnit{\neper}{Нп}
+\DeclareSIUnit{\tonne}{т}
+
+\DeclareSIUnit{\millimetermercury}{мм рт. ст.}
+
+\DeclareSIUnit{\centner}{ц}
+\DeclareSIUnit{\quintal}{ц}
+\DeclareSIUnit{\curie}{Ки}
+\DeclareSIUnit{\dioptre}{дптр}
+\DeclareSIUnit{\gram}{г}
+\DeclareSIUnit{\roentgen}{Р}
+
+\DeclareSIPrefix\deca{да}{1}
+\DeclareSIPrefix\hecto{г}{2}
+\DeclareSIPrefix\kilo{к}{3}
+\DeclareSIPrefix\mega{М}{6}
+\DeclareSIPrefix\giga{Г}{9}
+\DeclareSIPrefix\tera{Т}{12}
+\DeclareSIPrefix\peta{П}{15}
+\DeclareSIPrefix\exa{Э}{18}
+\DeclareSIPrefix\zetta{З}{21}
+\DeclareSIPrefix\yotta{И}{24}
+\DeclareSIPrefix\ronna{Рн}{27}
+\DeclareSIPrefix\quetta{Кв}{30}
+
+\DeclareSIPrefix\deci{д}{-1}
+\DeclareSIPrefix\centi{с}{-2}
+\DeclareSIPrefix\milli{м}{-3}
+\DeclareSIPrefix\micro{мк}{-6}
+\DeclareSIPrefix\nano{н}{-9}
+\DeclareSIPrefix\pico{п}{-12}
+\DeclareSIPrefix\femto{ф}{-15}
+\DeclareSIPrefix\atto{а}{-18}
+\DeclareSIPrefix\zepto{з}{-21}
+\DeclareSIPrefix\yocto{и}{-24}
+\DeclareSIPrefix\ronto{рн}{-27}
+\DeclareSIPrefix\quecto{кв}{-30}
