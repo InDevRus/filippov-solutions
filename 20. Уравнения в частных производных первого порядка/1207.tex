@@ -1,0 +1,29 @@
+\documentclass[a5paper,10pt]{article}
+
+% https://github.com/InDevRus/filippov-solutions
+
+\input{../preambles/general}
+
+\begin{document}
+    $\br{y + 2\pow{z}{2}} \vparder{z}{x} - 2 \pow{x}{2} z \vparder{z}{y} = \pow{x}{2}$.
+    $\dvfrac {\di x} {y + 2\pow{z}{2}}
+    = \dvfrac {\di y} {- 2 \pow{x}{2} z}
+    = \dvfrac {\di z} {\pow{x}{2}}$.
+    
+    $ \dvfrac {\di y} {-2 z}
+    = \di z$.
+    $y + \pow{z}{2} = A$.
+    Далее исключаем переменную $y$.
+    $\dvfrac {\di x} {A - \pow{z}{2} + 2\pow{z}{2}} = \dvfrac {\di z} {\pow{x}{2}}$, а тогда
+    $3Az + \pow{z}{3} - \pow{x}{3} = B$.
+
+    Первые интегралы имеют вид
+    $y + \pow{z}{2} = A$ и
+    $3yz + 4\pow{z}{3} - \pow{x}{3} = B$.
+    Подставляем $z = x$ и $y = \pow{x}{2}$.
+    $2\pow{x}{2} = A$; $6\pow{x}{3} = B$.
+    $72\pow{x}{6} = 9\pow{A}{3} = 2\pow{B}{2}$.
+
+    Итак, 
+    $9\br{y + \pow{z}{2}}^{3} = 2\br{3yz + 4\pow{z}{3} - \pow{x}{3}}^{2}$.
+\end{document}
