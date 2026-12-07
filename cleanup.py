@@ -100,12 +100,6 @@ def find_files_to_process(extensions_masks: Sequence[str], root: pathlib.Path | 
     return target_paths
 
 
-def initiate_error(preamble: str, exception: Exception, exit_code: int) -> typing.Never:
-    print(preamble, file=sys.stderr)
-    print(exception, file=sys.stderr)
-    sys.exit(exit_code)
-
-
 def load_extensions_masks(source_path: str) -> list[Mask]:
     masks: list[Mask] = []
 
@@ -134,6 +128,11 @@ def remove_files(target_paths: Sequence[pathlib.Path], verbose: bool) -> None:
 
 
 def main() -> None:
+    def initiate_error(preamble: str, exception: Exception, exit_code: int) -> typing.Never:
+        print(preamble, file=sys.stderr)
+        print(exception, file=sys.stderr)
+        sys.exit(exit_code)
+    
     parser: argparse.ArgumentParser = prepare_argparse()
     arguments: ArgumentsNamespace = parse_arguments(parser, ArgumentsNamespace) # type: ignore[type-abstract]
 
