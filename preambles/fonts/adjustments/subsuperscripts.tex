@@ -67,7 +67,7 @@
     }
 
     function form_grouped_base(base)
-        if fixable_operators[base] then
+        if fixable_operators[base] then % См. также macros/redefinitions
             return base .. " {\\!}"
         end
         return "{" .. base .. "}"
