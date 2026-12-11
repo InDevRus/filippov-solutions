@@ -1,0 +1,36 @@
+\documentclass[a5paper,10pt]{article}
+
+% https://github.com/InDevRus/filippov-solutions
+
+\input{../preambles/general}
+
+\begin{document}
+    \begin{framed}
+    Для поверхности, заданной уравнением $\Phi\br{x; y; z} = 0$,
+    вектор 
+    $$\vv{n}_{\!\Phi} \br{x; y; z} = \cbr{\parder{\Phi}{x} \br{x; y; z}; \parder{\Phi}{y} \br{x; y; z}; \parder{\Phi}{z} \br{x; y; z}}$$
+    является вектором нормали. В частности, поверхности, заданные уравнениями
+    $\Phi\br{x; y; z} = 0$ и $\Psi\br{x; y; z} = 0$,
+    ортогональны, если 
+    $$\vv{n}_{\!\Phi} \vv{n}_{\!\Psi} 
+    = \parder{\Phi}{x}\parder{\Psi}{x} 
+    + \parder{\Phi}{y}\parder{\Psi}{y} 
+    + \parder{\Phi}{z}\parder{\Psi}{z} 
+    = 0$$
+    во всех точках, где существуют частные производные.
+    \end{framed}
+
+    Цилиндрическая поверхность обладает тем свойством, что в каждой её точке
+    касательная плоскость параллельна оси цилиндрической поверхности. Такое
+    условие равносильно тому, что нормальный 
+    вектор перпендикулярен $\cbr{a; b; c}$. Отсюда получаем уравнение
+    $a \parder{\Phi}{x} + b \parder{\Phi}{y} + c \parder{\Phi}{z} = 0$,
+    задающее искомые поверхности $F\br{x; y; z} = 0$.
+    Система, соответствующая данному уравнению, такова:
+    $\tsys{b \di x - a \di y = 0 \\ c \di x - a \di z = 0,}$ 
+    откуда уже вытекают первые интегралы
+    $bx - ay = A$ и $cx - az = B$.
+
+    Итак, $F\br{bx - ay; cx - az} = 0$ 
+    -- искомое уравнение цилиндрических поверхностей.
+\end{document}

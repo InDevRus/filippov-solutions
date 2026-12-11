@@ -1,0 +1,38 @@
+\documentclass[a5paper,10pt]{article}
+
+% https://github.com/InDevRus/filippov-solutions
+
+\input{../preambles/general}
+
+\begin{document}
+    \begin{framed}
+        К поверхности, заданной уравнением $\Phi\br{x; y; z} = 0$,
+        касательная плоскость в точке
+        $\sub{X}{0} \br{\sub{x}{0}; \sub{y}{0}; \sub{z}{0}}$
+        имеет уравнение
+        $$\br{x - \sub{x}{0}}\parder{\Phi}{x}\bigg|_{\sub{X}{0}}
+        + \br{\y - \sub{y}{0}}\parder{\Phi}{y}\bigg|_{\sub{X}{0}}
+        + \br{z - \sub{z}{0}}\parder{\Phi}{z}\bigg|_{\sub{X}{0}} = 0.$$
+    \end{framed}
+
+    Коническая поверхность имеет свойство, что во всех точках
+    $\sub{X}{0} \br{\sub{x}{0}; \sub{y}{0}; \sub{z}{0}}$
+    касательные плоскости проходят через вершину конической поверхности.
+    Таким образом, \linebreak вершина $\br{a; b; c}$ должна удовлетворять уравнению 
+    касательной плоскости, то есть
+    $$\br{a - \sub{x}{0}}\parder{\Phi}{x}\bigg|_{\sub{X}{0}}
+    + \br{b - \sub{y}{0}}\parder{\Phi}{y}\bigg|_{\sub{X}{0}}
+    + \br{c - \sub{z}{0}}\parder{\Phi}{z}\bigg|_{\sub{X}{0}} = 0.$$
+    Поскольку это условие должно выполняться для всех точек $\sub{X}{0}$,
+    сама поверхность \linebreak удовлетворяет уравнению в частных производных
+    $$\br{a - x}\parder{\Phi}{x}
+    + \br{b - y}\parder{\Phi}{y}
+    + \br{c - z}\parder{\Phi}{z} = 0.$$
+    $\dvfrac{\di x}{a - x} = \dvfrac{\di y}{b - y} = \dvfrac{\di z}{c - z}$.
+    Из этой системы сразу находятся интегрируемые комбинации
+    $-\ln\vbr{a - x} = -\ln\vbr{b - y} + A$.
+    $\dvfrac{y - b}{x - a} = A$, и аналогично
+    $\dvfrac{z - c}{x - a} = B$.
+
+    В результате $F\br{\dvfrac{y - b}{x - a}; \dvfrac{z - c}{x - a}} = 0$.
+\end{document}

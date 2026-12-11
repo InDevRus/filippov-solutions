@@ -1,0 +1,43 @@
+\documentclass[a5paper,10pt]{article}
+
+% https://github.com/InDevRus/filippov-solutions
+
+\input{../preambles/general}
+
+\begin{document}
+    \begin{framed}
+    Для поверхности, заданной уравнением $\Phi\br{x; y; z} = 0$,
+    вектор 
+    $$\vv{n}_{\!\Phi} \br{x; y; z} = \cbr{\parder{\Phi}{x} \br{x; y; z}; \parder{\Phi}{y} \br{x; y; z}; \parder{\Phi}{z} \br{x; y; z}}$$
+    является вектором нормали. В частности, поверхности, заданные уравнениями
+    $\Phi\br{x; y; z} = 0$ и $\Psi\br{x; y; z} = 0$,
+    ортогональны, если 
+    $$\vv{n}_{\!\Phi} \vv{n}_{\!\Psi} 
+    = \parder{\Phi}{x}\parder{\Psi}{x} 
+    + \parder{\Phi}{y}\parder{\Psi}{y} 
+    + \parder{\Phi}{z}\parder{\Psi}{z} 
+    = 0$$
+    во всех точках, где существуют частные производные.
+    \end{framed}
+
+    Исходную поверхность опишем уравнением $\dvfrac {\pow{z}{2}}{xy} - C = 0$.
+    Уравнение ортогональной поверхности имеет вид
+    $-\dvfrac{\pow{z}{2}}{\pow{x}{2}y} \parder{\Phi}{x}
+    -\dvfrac{\pow{z}{2}}{x\pow{y}{2}} \parder{\Phi}{y}
+    + \dvfrac{2z}{xy} \parder{\Phi}{x} = 0$. Упростив, получаем
+    $-yz \parder{\Phi}{x}
+    -xz \parder{\Phi}{y}
+    + 2xy \parder{\Phi}{z} = 0$.
+    $\dvfrac{\di x}{-yz} = \dvfrac{\di y}{-xz} = \dvfrac{\di z}{2xy}$.
+    Интегрируемые комбинации
+    $\dvfrac{\di x}{-yz} = \dvfrac{\di y}{-xz}$ 
+    и
+    $\dvfrac{\di x}{-yz} = \dvfrac{\di z}{2xy}$
+    дают первые интегралы
+    $\pow{x}{2} - \pow{y}{2} = A$ и $2\pow{x}{2} + \pow{z}{2} = A$.
+    
+    Решением уравнения в частных производных является 
+    $\Phi = F\br{\pow{x}{2} - \pow{y}{2}; 2\pow{x}{2} + \pow{z}{2}}$,
+    так что искомое уравнение поверхностей имеет вид
+    $F\br{\pow{x}{2} - \pow{y}{2}; 2\pow{x}{2} + \pow{z}{2}} = 0$.
+\end{document}

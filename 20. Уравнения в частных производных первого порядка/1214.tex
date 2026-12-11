@@ -1,0 +1,21 @@
+\documentclass[a5paper,10pt]{article}
+
+% https://github.com/InDevRus/filippov-solutions
+
+\input{../preambles/general}
+
+\begin{document}
+    Пользуясь результатом задачи \textbf{1213}, выводим
+    $F\br{-x - y; y + z} = 0$.
+    С учётом условий
+    $x + y + z = 0$ и $\pow{x}{2} + xy + \pow{y}{2} = 1$
+    исключаем переменную $z$: $F\br{-x - y; -x} = 0$.
+
+    Обозначим $s = -x - y$ и $t = -x$. Тогда $y = t - s$ и
+    $$\pow{x}{2} + xy + \pow{y}{2} 
+    = \pow{t}{2} - t\br{t - s} + \br{t - s}^{2}
+    = \pow{t}{2} - st + \pow{s}{2}.$$
+    Соответственно, $F\br{s; t} = \pow{t}{2} - st + \pow{s}{2} - 1$.
+    $\br{-x - y}^{2} - \br{-x - y}\br{y + z} + \br{y + z}^{2} - 1 = 0$.
+    $\pow{x}{2} + 3xy + 3yz + 3\pow{y}{2} + \pow{z}{2} = 1$.
+\end{document}
