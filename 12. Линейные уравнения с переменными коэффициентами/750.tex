@@ -1,0 +1,162 @@
+\documentclass[a5paper,10pt]{article}
+
+% https://github.com/InDevRus/filippov-solutions
+
+\input{../preambles/general}
+
+\begin{document}
+
+\begin{framed}
+    \begin{proposition}\end{proposition}
+    Если про непрерывную на 
+    $x \in \left[ \sub{x}{0}; +\infty \right)$
+    функцию $f\br{x}$ при $x \to +\infty$
+    известна оценка
+    $f\br{x} = O\br{\vbr{g\br{x}}}$,
+    то верна следующая оценка для её первообразной:
+    $$F\br{x} 
+    = \tintlim{\,\sub{x}{0}}{x} \,f\br{x} \di s
+    = O\br{\,\tintlim{\,\sub{x}{0}}{x} \vbr{g\br{x}} \di s}.$$
+
+    Действительно, если для некоторого $A > 0$ верно
+    $\vbr{\,f\br{x}} \le A\vbr{g\br{x}}$ для
+    $x \ge \xi$ и некоторого $\xi \ge \sub{x}{0}$,
+    то для таких $x$ выполняется
+    $$F\br{x} 
+    = \vbr{\,\tintlim{\,\sub{x}{0}}{x} \,f\br{s} \di s}
+    \le \tintlim{\,\sub{x}{0}}{x} \,\vbr{\,f\br{s}} \di s
+    \le A \tintlim{\,\sub{x}{0}}{x} \,\vbr{g\br{s}} \di s.$$
+\end{framed}
+
+В обозначениях задачи \textbf{737} для 
+$y\`\`\br{x} + \dfrac {1} {x} y\br{x} = 0$ имеем
+$\sub{\psi}{y\br{x}}\br{x} = \pow{x}{\selevate{\frac{1}{4}}}$, а
+$$\phi\br{x} = \tintlim{0}{x} \subpow{\psi}{y\br{x}}{-2} \br{s} \di s = 2\sqrt{x}.$$
+Тогда преобразование Лиувилля требует замены следующего вида:
+$$\tsys{
+    y = \sub{\psi}{y\br{x}}\br{x} z = \sqrt[4]{x} z \\
+    t = \sub{\phi}{x}\br{x} = 2\sqrt{x}.
+}$$
+Инвариант полученного уравнения функции $z\br{t}$ равняется
+$$\sub{Q}{z\br{t}}\br{t} 
+= 1 + \subpow{\psi}{y\br{x}}{3}\br{x} \primesub[2]{\psi}{y\br{x}}\br{x}
+= 1 - \dfrac{1}{16} \pow{x}{-1}
+= 1 - \dfrac {3}{4} \pow{t}{-2}
+= 1 + O\br{\pow{t}{-2}}.$$
+$z\`\`\br{t} + \br{1 - \dfrac {3}{4} \pow{t}{-2}}\,z\br{t} = 0$.
+Соответственно, справедливы асимптотические оценки
+\begin{align*}
+    \sub{z}{1}\br{t} = \cos\br{t} + O\br{\pow{t}{-1}}; \qquad
+    \sub{z}{2}\br{t} = \sin\br{t} + O\br{\pow{t}{-1}}.
+\end{align*}
+Они дают менее точное приближение после однократного преобразования Лиувилля:
+\begin{align*}
+    \sub{y}{1}\br{x} 
+    = \pow{x}{\selevate{\frac{1}{4}}} \cos\br{2\sqrt{x}} 
+    + O\br{\pow{x}{\selevate{-\frac{1}{4}}}}; \qquad
+    \sub{y}{2}\br{x} 
+    = \pow{x}{\selevate{\frac{1}{4}}} \sin\br{2\sqrt{x}} 
+    + O\br{\pow{x}{\selevate{-\frac{1}{4}}}}.
+\end{align*}
+Теперь применим преобразование Лиувилля к результату предыдущего.
+\begin{align*}
+    \sub{\psi}{z\br{t}} \br{t} = \br{1 - \dfrac{3}{4} \pow{t}{-2}}^{-\frac{1}{4}} &&
+    \sub{\phi}{t}\br{t} 
+    = \int \subpow{\psi}{z\br{t}}{-2}\br{s} \di s 
+    = \int \br{1 - \dfrac{3}{4} \pow{s}{-2}}^{-\frac{1}{4}} ds
+\end{align*}
+Вторая замена по Лувиллю выглядит так:
+$$\tsys{
+    z = \sub{\psi}{z\br{t}}\br{t} u 
+    = \br{1 - \dfrac{3}{4}\pow{t}{-2}}^{-\frac{1}{4}} u \\
+    v = \sub{\phi}{t}\br{t}
+}$$
+Инвариант  уравнения, полученного вторым преобразованием, равняется
+$$\sub{Q}{u\br{v}}\br{v} 
+= 1 + \subpow{\psi}{z\br{t}}{3}\br{t} \primesub[2]{\psi}{z\br{t}}\br{t}
+= 1 + \dfrac{9\br{8\pow{t}{2} - 1}}{\br{4\pow{t}{2} - 3}^{3}}.$$
+Производная $\primesub{\phi}{t}\br{t}$
+оценивается биномиальным разложением при $t \to +\infty$:
+$$\primesub{\phi}{t}\br{t} 
+= \br{1 - \dfrac{3}{4}\pow{t}{-2}}^{\frac{1}{2}} 
+= 1 - \frac{3}{8} \pow{t}{-2} - \frac{9}{128} \pow{t}{-4} + O\br{\pow{t}{-6}},$$
+значит справедлива оценка
+\begin{align*}
+    \sub{\phi}{t}\br{t}
+    & = \tint\br{1 - \dfrac{3}{4} \pow{s}{-2}}^{\frac{1}{2}} \di s \\
+    & = \tint\br{1 - \frac{3}{8} \pow{s}{-2} - \frac{9}{128} \pow{s}{-4}} \di s 
+        + \tint{O\br{\pow{s}{-6}}} \di s \\
+    & = t + \frac{3}{8} \pow{t}{-1} 
+        + \frac{3}{128} \pow{t}{-3}
+        + O\br{\pow{t}{-5}} + C.
+\end{align*}
+Для определённости положим $C = 0$,
+$v\br{t} 
+= t + \frac{3}{8} \pow{t}{-1} 
+    + \frac{3}{128} \pow{t}{-3} 
+    + O\br{\pow{t}{-5}}$.
+В полученном приближении главным членом является $t$.
+Более того, 
+$\tlim{\mathsmaller{t \to +\infty}} \dfrac{v\br{t}} {t} = 1$,
+так что можно утверждать $v\br{t} \sim t$, то есть
+$t = v\br{t} + o\br{t}$.
+
+Окончательно заключаем
+$\sub{Q}{u\br{v}}\br{v} 
+= 1 + \dfrac{9\br{8\pow{t}{2} - 1}}{\br{4\pow{t}{2} - 3}^{2}}
+= 1 + O\br{\pow{t}{-4}}
+= 1 + O\br{\pow{v}{-4}}$,
+так что более точные асимптотические оценки произрастают из
+\begin{align*}
+    \sub{u}{1}\br{v} = \cos\br{v} + O\br{\pow{v}{-3}}
+    \qquad
+    \sub{u}{2}\br{v} = \sin\br{v} + O\br{\pow{v}{-3}}.
+\end{align*}
+Поскольку эти асимптотики записаны с точностью до $O\br{\pow{v}{-3}}$,
+а $v\br{t} \sim t$,
+последующие разложения бессмысленно осуществлять дальше,
+чем $O\br{\pow{t}{-3}}$.
+
+Имеем $\cos\br{v\br{t}} 
+= \cos\br{t + \dfrac{3}{8}\pow{t}{-1} + O\br{\pow{t}{-3}}}
+= \cos\br{t + \dfrac{3}{8}\pow{t}{-1}} + O\br{\pow{t}{-3}}$, ибо
+\begin{align*}
+    \vbr{\cos\br{t + \dfrac{3}{8}\pow{t}{-1} + O\br{\pow{t}{-3}}} 
+        - \cos\br{t + \dfrac{3}{8}\pow{t}{-1}}}
+    & = 2\vbr{\sin\br{t + \dfrac{3}{8}\pow{t}{-1} + O\br{\pow{t}{-3}}}
+        \sin\br{O\br{\pow{t}{-3}}}} \\
+    & \le 2\vbr{\sin\br{O\br{\pow{t}{-3}}}} \\
+    & = O\br{\pow{t}{-3}}.
+\end{align*}
+Аналогично выводится 
+$\sin\br{v\br{t}} 
+= \sin\br{t + \dfrac{3}{8}\pow{t}{-1} + O\br{\pow{t}{-3}}}
+= \sin\br{t + \dfrac{3}{8}\pow{t}{-1}} + O\br{\pow{t}{-3}}$.
+Раз $\br{1 - \dfrac{3}{4} \pow{t}{-2}}^{-\frac{1}{4}}$, после всех
+подстановок оцениваем $\sub{y}{1}$ и $\sub{y}{2}$ как
+\begin{align*}
+    \sub{y}{1}\br{x} 
+    & = \pow{x}{\selevate{\frac{1}{4}}}
+        \br{1 + \dfrac{3}{16} \pow{t}{-4} + O\br{\pow{t}{-4}}}
+        \br{\cos\br{t + \dfrac{3}{8} \pow{t}{-1}} + O\br{\pow{t}{-3}}} \\
+    & = \pow{x}{\selevate{\frac{1}{4}}}
+        \br{1 + \dfrac{3}{64x} + O\br{\pow{x}{-2}}}
+        \br{\cos\br{2\sqrt{x} + \dfrac{3}{16\sqrt{x}}} + O\br{\pow{x}{\selevate{-\frac{3}{2}}}}} \\
+    & = \pow{x}{\selevate{\frac{1}{4}}}
+        \br{1 + \dfrac{3}{64x}}
+        \cos\br{2\sqrt{x} + \dfrac{3}{16\sqrt{x}}}
+        + O\br{\pow{x}{\selevate{-\frac{5}{4}}}}
+\end{align*}
+
+Итак, второе преобразование Лиувилля даёт следующие результаты:
+$$\sub{y}{1}\br{x}
+    = \pow{x}{\selevate{\frac{1}{4}}}
+        \br{1 + \dfrac{3}{64x}}
+        \cos\br{2\sqrt{x} + \dfrac{3}{16\sqrt{x}}}
+        + O\br{\pow{x}{\selevate{-\frac{5}{4}}}};$$
+$$\sub{y}{2}\br{x}
+    = \pow{x}{\selevate{\frac{1}{4}}}
+        \br{1 + \dfrac{3}{64x}}
+        \sin\br{2\sqrt{x} + \dfrac{3}{16\sqrt{x}}}
+        + O\br{\pow{x}{\selevate{-\frac{5}{4}}}}.$$
+\end{document}
